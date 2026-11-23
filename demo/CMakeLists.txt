@@ -11,7 +11,6 @@ find_package(moveit_ros_planning REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(moveit_task_constructor_core REQUIRED)
 find_package(moveit_task_constructor_msgs REQUIRED)
-find_package(rclcpp REQUIRED)
 find_package(tf2_eigen REQUIRED)
 
 add_library(${PROJECT_NAME}_pick_place_task SHARED src/pick_place_task.cpp)

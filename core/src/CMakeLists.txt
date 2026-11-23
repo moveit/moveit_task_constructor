@@ -39,13 +39,10 @@ add_library(${PROJECT_NAME} SHARED
 )
 target_link_libraries(${PROJECT_NAME}
 	fmt
-	${moveit_core_TARGETS}
-	${moveit_ros_planning_TARGETS}
+	moveit_core::moveit_core
 	${moveit_ros_planning_interface_TARGETS}
 	${rviz_marker_tools_TARGETS}
-	${geometry_msgs_TARGETS}
 	${moveit_task_constructor_msgs_TARGETS}
-	${visualization_msgs_TARGETS}
 )
 target_include_directories(${PROJECT_NAME}
 	PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>

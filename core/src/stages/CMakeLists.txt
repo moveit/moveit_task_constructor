@@ -46,13 +46,7 @@ add_library(${PROJECT_NAME}_stages SHARED
 )
 target_link_libraries(${PROJECT_NAME}_stages ${PROJECT_NAME})
 target_link_libraries(${PROJECT_NAME}_stages
-	${moveit_core_TARGETS}
-	${moveit_ros_planning_TARGETS}
-	${moveit_ros_planning_interface_TARGETS}
-	${tf2_eigen_TARGETS}
-	${geometry_msgs_TARGETS}
-	${moveit_task_constructor_msgs_TARGETS}
-	${visualization_msgs_TARGETS}
+	moveit_core::moveit_core
 )
 
 add_library(${PROJECT_NAME}_stage_plugins SHARED

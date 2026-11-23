@@ -21,11 +21,8 @@ add_library(${PROJECT_NAME} SHARED
 )
 target_link_libraries(${PROJECT_NAME} PUBLIC
   fmt
-  ${rclcpp_action_TARGETS}
-  ${moveit_core_TARGETS}
+  moveit_core::moveit_core
   ${moveit_ros_move_group_TARGETS}
-  ${moveit_ros_planning_TARGETS}
-  ${moveit_task_constructor_core_TARGETS}
   ${moveit_task_constructor_msgs_TARGETS}
 )
 
@@ -36,12 +33,9 @@ install(TARGETS ${PROJECT_NAME}
 add_subdirectory(test)
 
 pluginlib_export_plugin_description_file(moveit_ros_move_group capabilities_plugin_description.xml)
-ament_export_dependencies(moveit_core)
 ament_export_dependencies(moveit_ros_move_group)
 ament_export_dependencies(moveit_ros_planning)
 ament_export_dependencies(moveit_task_constructor_core)
 ament_export_dependencies(moveit_task_constructor_msgs)
-ament_export_dependencies(pluginlib)
-ament_export_dependencies(rclcpp_action)
 ament_export_dependencies(std_msgs)
 ament_package()

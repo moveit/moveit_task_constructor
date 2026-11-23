@@ -19,7 +19,7 @@ target_include_directories(${MOVEIT_LIB_NAME}
 )
 target_link_libraries(${MOVEIT_LIB_NAME}
 	${moveit_task_constructor_core_TARGETS}
-	${rviz_common_TARGETS}
+	rviz_common::rviz_common
 )
 
 install(TARGETS ${MOVEIT_LIB_NAME}
