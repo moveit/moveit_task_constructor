@@ -6,11 +6,9 @@ find_package(moveit_common REQUIRED)
 moveit_package()
 
 set(THIS_PACKAGE_INCLUDE_DEPENDS
-	rclcpp
 	tf2_eigen
 	urdfdom_headers
 	geometry_msgs
-	std_msgs
 	visualization_msgs
 )
 
@@ -23,11 +21,9 @@ add_library(${PROJECT_NAME} SHARED
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
-	rclcpp::rclcpp
-	${tf2_eigen_TARGETS}
+	tf2_eigen::tf2_eigen
 	${urdfdom_headers_TARGETS}
 	${geometry_msgs_TARGETS}
-	${std_msgs_TARGETS}
 	${visualization_msgs_TARGETS}
 )
 target_include_directories(${PROJECT_NAME}
@@ -44,5 +40,4 @@ install(TARGETS ${PROJECT_NAME}
         LIBRARY DESTINATION lib)
 
 ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)
-ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
 ament_package()

@@ -18,21 +18,15 @@ add_library(${MOVEIT_LIB_NAME} SHARED
 	src/task_solution_visualization.cpp
 )
 set_target_properties(${MOVEIT_LIB_NAME} PROPERTIES VERSION "${${PROJECT_NAME}_VERSION}")
-target_link_libraries(${MOVEIT_LIB_NAME}
-	${QT_LIBRARIES}
-	rviz_ogre_vendor::OgreMain
-	fmt::fmt
-)
+
 target_include_directories(${MOVEIT_LIB_NAME}
 	PUBLIC include
 )
 target_link_libraries(${MOVEIT_LIB_NAME}
-	Boost::headers
-	pluginlib::pluginlib
+	rviz_ogre_vendor::OgreMain
 	${moveit_task_constructor_msgs_TARGETS}
-	${moveit_ros_visualization_TARGETS}
-	${moveit_core_TARGETS}
-	${rviz_common_TARGETS}
+	moveit_ros_visualization::moveit_ros_visualization
+	moveit_core::moveit_core
 	${rviz_default_plugins_TARGETS}
 )
 
