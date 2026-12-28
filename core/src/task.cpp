@@ -289,7 +289,8 @@ moveit::core::MoveItErrorCode Task::execute(const SolutionBase& s) {
 	}
 	if (!execute_ac_->wait_for_action_server(0.5s)) {
 		RCLCPP_ERROR(execute_solution_node_->get_logger(),
-		             "Failed to connect to the 'execute_task_solution' action server");
+		             "Failed to connect to the 'execute_task_solution' action server. Is "
+		             "'move_group/ExecuteTaskSolutionCapability' listed in the 'capabilities' parameter of move_group?");
 		return moveit::core::MoveItErrorCode::FAILURE;
 	}
 

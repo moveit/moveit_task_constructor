@@ -543,7 +543,9 @@ void TaskView::onExecCurrentSolution() const {
 	const DisplaySolutionPtr& solution = task->getSolution(current);
 
 	if (!d_ptr->exec_action_client_->wait_for_action_server(std::chrono::milliseconds(100))) {
-		RCLCPP_ERROR(LOGGER, "Failed to connect to the 'execute_task_solution' action server");
+		RCLCPP_ERROR(LOGGER, "Failed to connect to the 'execute_task_solution' action server. Is "
+		                     "'move_group/ExecuteTaskSolutionCapability' listed in the 'capabilities' parameter of "
+		                     "move_group?");
 		return;
 	}
 
