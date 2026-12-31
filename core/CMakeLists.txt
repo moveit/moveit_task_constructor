@@ -28,6 +28,17 @@ set(PROJECT_INCLUDE ${CMAKE_CURRENT_SOURCE_DIR}/include/moveit/task_constructor)
 
 add_subdirectory(src)
 ament_python_install_package(moveit PACKAGE_DIR python/moveit)
+# Remove moveit/__init__.py when building a .deb package so it does not conflict
+# with ros-<distro>-moveit-py, which owns /opt/ros/<distro>/.../moveit/__init__.py.
+# Keep it for source/overlay installs where pkgutil.extend_path() is needed alongside
+# an underlay moveit_py package.
+install(CODE "
+	if(DEFINED ENV{DESTDIR} AND \"\$ENV{DESTDIR}\" MATCHES \"(^|/)debian/ros-\")
+		set(_moveit_py_dir \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${PYTHON_INSTALL_DIR}/moveit\")
+		file(REMOVE \"\${_moveit_py_dir}/__init__.py\")
+		file(REMOVE_RECURSE \"\${_moveit_py_dir}/__pycache__\")
+	endif()
+")
 add_subdirectory(python)
 add_subdirectory(test)
 
